@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SkillHive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="scene-glow scene-glow--one"></div>
+    <div class="scene-glow scene-glow--two"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <p class="brand-mark">SkillHive</p>
+          <p class="brand-tag">Swap skills. Build momentum.</p>
+        </div>
+        <div class="auth-meter">
+          <span class="dot" id="authDot"></span>
+          <span id="authState">Guest mode</span>
+          <button id="logoutBtn" class="btn btn-ghost" type="button">Log Out</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="reel-zone" id="reelZone">
+          <div class="section-head">
+            <h1>Skill feed</h1>
+            <p>Community-style posts showing active swap topics.</p>
+          </div>
+
+          <div class="reel" id="reel">
+            <article class="reel-card reel-card--sun">
+              <p class="kicker">Trend Pulse</p>
+              <h2>Frontend to Backend in one swap</h2>
+              <p>Find people offering React while you offer Node.js and close the loop in minutes.</p>
+              <div class="chips">
+                <span>React</span>
+                <span>Node.js</span>
+                <span>Express</span>
+              </div>
+            </article>
+
+            <article class="reel-card reel-card--teal">
+              <p class="kicker">Request Engine</p>
+              <h2>Send focused requests</h2>
+              <p>Create targeted swap requests and track sent vs received status from one panel.</p>
+              <div class="chips">
+                <span>Pending</span>
+                <span>Accepted</span>
+                <span>Rejected</span>
+              </div>
+            </article>
+
+            <article class="reel-card reel-card--ink">
+              <p class="kicker">Profile Sync</p>
+              <h2>Keep your skill list current</h2>
+              <p>Update offered and wanted skills as comma lists. SkillHive handles array conversion.</p>
+              <div class="chips">
+                <span>skillsOffered</span>
+                <span>skillsWanted</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="control-zone">
+          <section class="panel" id="authPanel">
+            <div class="section-head">
+              <h2>Welcome</h2>
+              <p>Browse the feed, then join to post requests and swap skills.</p>
+            </div>
+
+            <div id="authChooser" class="panel-grid">
+              <button id="showRegisterBtn" class="btn btn-main" type="button">Register</button>
+              <button id="showLoginBtn" class="btn btn-ghost" type="button">Login</button>
+            </div>
+
+            <div id="registerWrap" hidden>
+              <form id="registerForm" class="form-block">
+                <h3>Create account</h3>
+                <label>Name <input name="name" type="text" placeholder="Alice" required></label>
+                <label>Email <input name="email" type="email" placeholder="alice@test.com" required></label>
+                <label>Password <input name="password" type="password" placeholder="******" required></label>
+                <label>Skills offered <input name="skillsOffered" type="text" placeholder="JavaScript, React"></label>
+                <label>Skills wanted <input name="skillsWanted" type="text" placeholder="Node.js, SQLite"></label>
+                <label>CAPTCHA code
+                  <input id="registerCaptchaCode" type="text" readonly>
+                </label>
+                <label>Enter CAPTCHA
+                  <input id="registerCaptchaInput" type="text" placeholder="Type the CAPTCHA code" required>
+                </label>
+                <button id="refreshRegisterCaptchaBtn" class="btn btn-ghost" type="button">Refresh CAPTCHA</button>
+                <button class="btn btn-main" type="submit">Register</button>
+                <button id="backFromRegisterBtn" class="btn btn-ghost" type="button">Back</button>
+              </form>
+            </div>
+            <div id="loginWrap" hidden>
+              <form id="loginForm" class="form-block">
+                <h3>Sign in</h3>
+                <label>Email <input name="email" type="email" placeholder="alice@test.com" required></label>
+                <label>Password <input name="password" type="password" placeholder="******" required></label>
+                <label>CAPTCHA code
+                  <input id="loginCaptchaCode" type="text" readonly>
+                </label>
+                <label>Enter CAPTCHA
+                  <input id="loginCaptchaInput" type="text" placeholder="Type the CAPTCHA code" required>
+                </label>
+                <button id="refreshLoginCaptchaBtn" class="btn btn-ghost" type="button">Refresh CAPTCHA</button>
+                <button class="btn btn-main" type="submit">Login</button>
+                <button id="backFromLoginBtn" class="btn btn-ghost" type="button">Back</button>
+              </form>
+            </div>
+          </section>
+
+          <section class="panel" id="profilePanel">
+            <div class="section-head split-head">
+              <div>
+                <h2>Profile</h2>
+                <p>Reads and updates <code>/api/users/me</code>.</p>
+              </div>
+              <button id="refreshProfileBtn" class="btn btn-ghost" type="button">Refresh</button>
+            </div>
+
+            <form id="profileForm" class="form-inline">
+              <label>Skills offered <input name="skillsOffered" type="text" placeholder="JavaScript, Express"></label>
+              <label>Skills wanted <input name="skillsWanted" type="text" placeholder="SQL, UI Design"></label>
+              <button class="btn btn-main" type="submit">Save profile</button>
+            </form>
+
+            <pre id="profilePreview" class="data-box">Login to load profile.</pre>
+          </section>
+
+          <section class="panel" id="searchPanel">
+            <div class="section-head">
+              <h2>Skill search</h2>
+              <p>Search by offered skill with <code>/api/users?skill=...</code>.</p>
+            </div>
+
+            <form id="searchForm" class="form-inline">
+              <label>Skill <input name="skill" type="text" placeholder="JavaScript"></label>
+              <button class="btn btn-main" type="submit">Find users</button>
+            </form>
+            <div id="searchResults" class="list"></div>
+          </section>
+
+          <section class="panel" id="requestsPanel">
+            <div class="section-head split-head">
+              <div>
+                <h2>Swap requests</h2>
+                <p>Send, view, accept, and reject requests.</p>
+              </div>
+              <button id="refreshRequestsBtn" class="btn btn-ghost" type="button">Refresh</button>
+            </div>
+
+            <form id="requestForm" class="form-inline">
+              <label>Receiver ID <input name="receiverId" type="number" min="1" placeholder="2" required></label>
+              <label>Skill <input name="skill" type="text" placeholder="Node.js" required></label>
+              <button class="btn btn-main" type="submit">Send request</button>
+            </form>
+
+            <div class="panel-grid">
+              <div>
+                <h3>Sent</h3>
+                <div id="sentRequests" class="list"></div>
+              </div>
+              <div>
+                <h3>Received</h3>
+                <div id="receivedRequests" class="list"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div id="flash" class="flash" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
